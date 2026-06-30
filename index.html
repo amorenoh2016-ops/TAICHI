@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tu Plan Personalizado de Ayuno Intermitente | TaichiSlim</title>
+  <meta name="description" content="Descubre tu plan de ayuno intermitente personalizado. Diseñado especialmente para mujeres. Empieza tu transformación hoy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header class="header">
+  <div class="container header-inner">
+    <div class="logo">
+      <span class="logo-icon">🍃</span>
+      <span class="logo-text">TaichiSlim</span>
+    </div>
+    <div class="header-badge">
+      <span class="stars">★★★★★</span>
+      <span class="header-badge-text">+50,000 mujeres</span>
+    </div>
+  </div>
+</header>
+
+<!-- ========== QUIZ WRAPPER ========== -->
+<main id="app">
+
+  <!-- STEP 0: HERO -->
+  <section class="step active" id="step-0">
+    <div class="hero-bg">
+      <div class="container">
+        <div class="hero-pill">Método Respaldado por Nutricionistas</div>
+        <h1 class="hero-title">
+          Descubre tu plan de<br />
+          <span class="highlight">ayuno intermitente</span><br />
+          personalizado
+        </h1>
+        <p class="hero-sub">
+          En solo 60 segundos te creamos un plan adaptado a tu cuerpo,<br class="d-none-sm" />
+          estilo de vida y objetivos de bienestar.
+        </p>
+
+        <div class="hero-proof">
+          <div class="avatars">
+            <img src="https://i.pravatar.cc/40?img=47" alt="usuaria" class="avatar" />
+            <img src="https://i.pravatar.cc/40?img=32" alt="usuaria" class="avatar" />
+            <img src="https://i.pravatar.cc/40?img=56" alt="usuaria" class="avatar" />
+            <img src="https://i.pravatar.cc/40?img=44" alt="usuaria" class="avatar" />
+          </div>
+          <p class="proof-text"><strong>+50,000 mujeres</strong> ya tienen su plan</p>
+        </div>
+
+        <button class="btn-primary btn-hero" onclick="goToStep(1)">
+          Comenzar mi plan gratuito →
+        </button>
+
+        <p class="hero-disclaimer">Gratis · Sin tarjeta · 60 segundos</p>
+
+        <div class="trust-row">
+          <div class="trust-item">✓ Plan 100% personalizado</div>
+          <div class="trust-item">✓ Basado en ciencia</div>
+          <div class="trust-item">✓ Sin dietas extremas</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 1: OBJETIVO -->
+  <section class="step" id="step-1">
+    <div class="container quiz-container">
+      <div class="progress-bar"><div class="progress-fill" style="width:10%"></div></div>
+      <p class="step-label">Paso 1 de 7</p>
+      <h2 class="quiz-title">¿Cuál es tu objetivo principal?</h2>
+      <p class="quiz-sub">Esto nos ayuda a personalizar tu plan de ayuno</p>
+      <div class="options-grid">
+        <button class="option-card" onclick="selectOption(this, 1)">
+          <span class="option-icon">⚖️</span>
+          <span class="option-text">Reducir peso corporal</span>
+        </button>
+        <button class="option-card" onclick="selectOption(this, 1)">
+          <span class="option-icon">💪</span>
+          <span class="option-text">Tonificar y mejorar mi figura</span>
+        </button>
+        <button class="option-card" onclick="selectOption(this, 1)">
+          <span class="option-icon">⚡</span>
+          <span class="option-text">Aumentar mi energía diaria</span>
+        </button>
+        <button class="option-card" onclick="selectOption(this, 1)">
+          <span class="option-icon">🧘</span>
+          <span class="option-text">Mejorar mi bienestar general</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2: EDAD -->
+  <section class="step" id="step-2">
+    <div class="container quiz-container">
+      <div class="progress-bar"><div class="progress-fill" style="width:25%"></div></div>
+      <p class="step-label">Paso 2 de 7</p>
+      <h2 class="quiz-title">¿Cuántos años tienes?</h2>
+      <p class="quiz-sub">El metabolismo cambia con la edad — tu plan se adapta</p>
+      <div class="options-grid">
+        <button class="option-card" onclick="selectOption(this, 2)">
+          <span class="option-icon">🌱</span>
+          <span class="option-text">18 – 29 años</span>
+        </button>
+        <button class="option-card" onclick="selectOption(this, 2)">
+          <span class="option-icon">🌸</span>
+          <span class="option-text">30 – 39 años</span>
+        </button>
+        <button class="option-card" onclick="selectOption(this, 2)">
+          <span class="option-icon">🌺</span>
+          <span class="option-text">40 – 49 años</span>
+        </button>
+        <button class="option-card" onclick="selectOption(this, 2)">
+          <span class="option-icon">🌻</span>
+          <span class="option-text">50 años o más</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3: ACTIVIDAD -->
+  <section class="step" id="step-3">
+    <div class="container quiz-container">
+      <div class="progress-bar"><div class="progress-fill" style="width:40%"></div></div>
+      <p class="step-label">Paso 3 de 7</p>
+      <h2 class="quiz-title">¿Cómo describirías tu nivel de actividad?</h2>
+      <p class="quiz-sub">Diseñamos tu ventana de ayuno según tu rutina diaria</p>
+      <div class="options-grid">
+        <button class="option-card" onclick="selectOption(this, 3)">
+          <span class="option-icon">🛋️</span>
+          <span class="option-text">Sedentaria (trabajo de oficina)</span>
+        </button>
+        <button class="option-card" onclick="selectOption(this, 3)">
+          <span class="option-icon">🚶</span>
+          <span class="option-text">Ligeramente activa (camino algo)</span>
+        </button>
+        <button class="option-card" onclick="selectOption(this, 3)">
+          <span class="option-icon">🏃</span>
+          <span class="option-text">Moderadamente activa (ejercicio 2-3x/sem)</span>
+        </button>
+        <button class="option-card" onclick="selectOption(this, 3)">
+          <span class="option-icon">🏋️</span>
+          <span class="option-text">Muy activa (ejercicio 4+ días/sem)</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4: COMIDA -->
+  <section class="step" id="step-4">
+    <div class="container quiz-container">
+      <div class="progress-bar"><div class="progress-fill" style="width:55%"></div></div>
+      <p class="step-label">Paso 4 de 7</p>
+      <h2 class="quiz-title">¿Cómo son tus hábitos alimenticios actuales?</h2>
+      <p class="quiz-sub">Honestidad total — así el plan se adapta mejor a ti</p>
+      <div class="options-grid">
+        <button class="option-card" onclick="selectOption(this, 4)">
+          <span class="option-icon">🥗</span>
+          <span class="option-text">Como bastante saludable</span>
+        </button>
+        <button class="option-card" onclick="selectOption(this, 4)">
+          <span class="option-icon">🍕</span>
+          <span class="option-text">Mezcla de sano y no tan sano</span>
+        </button>
+        <button class="option-card" onclick="selectOption(this, 4)">
+          <span class="option-icon">🍫</span>
+          <span class="option-text">Me cuesta controlar los antojos</span>
+        </button>
+        <button class="option-card" onclick="selectOption(this, 4)">
+          <span class="option-icon">🤷</span>
+          <span class="option-text">Sin patrón fijo de alimentación</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5: DESAFÍO -->
+  <section class="step" id="step-5">
+    <div class="container quiz-container">
+      <div class="progress-bar"><div class="progress-fill" style="width:70%"></div></div>
+      <p class="step-label">Paso 5 de 7</p>
+      <h2 class="quiz-title">¿Qué te resulta más difícil hasta ahora?</h2>
+      <p class="quiz-sub">Tu plan abordará específicamente estos puntos</p>
+      <div class="options-grid">
+        <button class="option-card" onclick="selectOption(this, 5)">
+          <span class="option-icon">🕐</span>
+          <span class="option-text">Mantener la constancia</span>
+        </button>
+        <button class="option-card" onclick="selectOption(this, 5)">
+          <span class="option-icon">😴</span>
+          <span class="option-text">Tengo poca energía / me canso</span>
+        </button>
+        <button class="option-card" onclick="selectOption(this, 5)">
+          <span class="option-icon">🍬</span>
+          <span class="option-text">Antojos y picoteo frecuente</span>
+        </button>
+        <button class="option-card" onclick="selectOption(this, 5)">
+          <span class="option-icon">📱</span>
+          <span class="option-text">No sé por dónde empezar</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 6: HORARIO -->
+  <section class="step" id="step-6">
+    <div class="container quiz-container">
+      <div class="progress-bar"><div class="progress-fill" style="width:85%"></div></div>
+      <p class="step-label">Paso 6 de 7</p>
+      <h2 class="quiz-title">¿A qué hora sueles desayunar normalmente?</h2>
+      <p class="quiz-sub">Ajustaremos tu ventana de ayuno a tu horario real</p>
+      <div class="options-grid">
+        <button class="option-card" onclick="selectOption(this, 6)">
+          <span class="option-icon">🌅</span>
+          <span class="option-text">Antes de las 8:00 am</span>
+        </button>
+        <button class="option-card" onclick="selectOption(this, 6)">
+          <span class="option-icon">☀️</span>
+          <span class="option-text">Entre las 8:00 y 10:00 am</span>
+        </button>
+        <button class="option-card" onclick="selectOption(this, 6)">
+          <span class="option-icon">🌤️</span>
+          <span class="option-text">Entre las 10:00 am y 12:00 pm</span>
+        </button>
+        <button class="option-card" onclick="selectOption(this, 6)">
+          <span class="option-icon">⏭️</span>
+          <span class="option-text">Muchas veces me salto el desayuno</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 7: EMAIL -->
+  <section class="step" id="step-7">
+    <div class="container quiz-container">
+      <div class="progress-bar"><div class="progress-fill" style="width:95%"></div></div>
+      <p class="step-label">Paso 7 de 7 — ¡Ya casi!</p>
+      <h2 class="quiz-title">¿Dónde enviamos tu plan personalizado?</h2>
+      <p class="quiz-sub">Tu plan estará listo en segundos. Sin spam, prometido.</p>
+      <div class="email-form">
+        <input type="email" id="email-input" class="email-input" placeholder="tucorreo@ejemplo.com" />
+        <button class="btn-primary" onclick="goToResults()">Ver mi plan ahora →</button>
+      </div>
+      <p class="email-disclaimer">
+        Al continuar aceptas nuestros <a href="terminos.html">Términos y Condiciones</a>
+        y <a href="privacidad.html">Política de Privacidad</a>. Puedes darte de baja cuando quieras.
+      </p>
+    </div>
+  </section>
+
+  <!-- STEP 8: LOADING / ANALYSIS -->
+  <section class="step" id="step-loading">
+    <div class="container loading-container">
+      <div class="loading-icon">🔍</div>
+      <h2 class="quiz-title">Analizando tus respuestas…</h2>
+      <p class="quiz-sub">Creando tu plan personalizado de ayuno intermitente</p>
+      <div class="loading-bar-wrap">
+        <div class="loading-bar" id="loading-bar"></div>
+      </div>
+      <div class="loading-steps" id="loading-steps">
+        <p class="loading-step active" id="ls1">✓ Analizando tu perfil metabólico…</p>
+        <p class="loading-step" id="ls2">✓ Calculando tu ventana de ayuno óptima…</p>
+        <p class="loading-step" id="ls3">✓ Personalizando recomendaciones nutricionales…</p>
+        <p class="loading-step" id="ls4">✓ Generando tu plan de 4 semanas…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 9: RESULTS / OFFER -->
+  <section class="step" id="step-results">
+    <div class="container">
+
+      <!-- Result Summary -->
+      <div class="result-header">
+        <div class="result-badge">✅ Tu plan está listo</div>
+        <h2 class="result-title">Tu Plan de Ayuno Intermitente Personalizado</h2>
+        <p class="result-sub">Basado en tus respuestas, diseñamos un programa de <strong>16:8 adaptativo</strong> ideal para tu perfil</p>
+      </div>
+
+      <!-- Chart Illustration -->
+      <div class="result-chart">
+        <div class="chart-label">Tu progresión estimada en bienestar</div>
+        <div class="chart-bar-row">
+          <span class="chart-week">Sem 1</span>
+          <div class="chart-bar" style="width:25%"><span class="chart-val">Adaptación</span></div>
+        </div>
+        <div class="chart-bar-row">
+          <span class="chart-week">Sem 2</span>
+          <div class="chart-bar" style="width:50%"><span class="chart-val">Energía ↑</span></div>
+        </div>
+        <div class="chart-bar-row">
+          <span class="chart-week">Sem 3</span>
+          <div class="chart-bar" style="width:75%"><span class="chart-val">Hábito</span></div>
+        </div>
+        <div class="chart-bar-row">
+          <span class="chart-week">Sem 4</span>
+          <div class="chart-bar" style="width:95%"><span class="chart-val">Resultados ✨</span></div>
+        </div>
+        <p class="chart-disclaimer">* Los resultados varían según cada persona</p>
+      </div>
+
+      <!-- Plan Features -->
+      <div class="plan-features">
+        <h3 class="features-title">Tu plan incluye:</h3>
+        <div class="features-grid">
+          <div class="feature-item">
+            <span class="feature-icon">⏱️</span>
+            <div>
+              <strong>Ventana de ayuno 16:8</strong>
+              <p>Adaptada a tu horario real sin sacrificar tu rutina</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🍽️</span>
+            <div>
+              <strong>Guía de alimentación</strong>
+              <p>Qué comer, cuándo y cómo para maximizar resultados</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">📅</span>
+            <div>
+              <strong>Calendario de 4 semanas</strong>
+              <p>Plan día a día para mantener la constancia</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">📊</span>
+            <div>
+              <strong>Seguimiento en app</strong>
+              <p>Registra tu progreso fácilmente desde el móvil</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🧠</span>
+            <div>
+              <strong>Coaching con IA</strong>
+              <p>Respuestas y ajustes inteligentes según avanzas</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">👭</span>
+            <div>
+              <strong>Comunidad de mujeres</strong>
+              <p>Apoyo y motivación de miles que van en tu mismo camino</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonials -->
+      <div class="testimonials-section">
+        <h3 class="testimonials-title">Lo que dicen nuestras usuarias</h3>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="stars-row">★★★★★</div>
+            <p class="testimonial-text">"Llevaba años probando cosas sin éxito. Con TaichiSlim por fin entendí cómo funciona mi cuerpo y logré los cambios que buscaba sin matarme de hambre."</p>
+            <div class="testimonial-author">
+              <img src="https://i.pravatar.cc/48?img=32" alt="María" class="testimonial-avatar" />
+              <div>
+                <strong>María G.</strong>
+                <span>Madrid, 43 años</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="stars-row">★★★★★</div>
+            <p class="testimonial-text">"El plan se adaptó perfectamente a mi horario de trabajo. Nunca pensé que el ayuno intermitente podría ser tan llevadero. ¡Me siento con mucha más energía!"</p>
+            <div class="testimonial-author">
+              <img src="https://i.pravatar.cc/48?img=44" alt="Laura" class="testimonial-avatar" />
+              <div>
+                <strong>Laura M.</strong>
+                <span>Buenos Aires, 38 años</span>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="stars-row">★★★★★</div>
+            <p class="testimonial-text">"Lo mejor es que no es una dieta restrictiva. Aprendí a escuchar a mi cuerpo y los cambios llegaron de forma natural y sostenible."</p>
+            <div class="testimonial-author">
+              <img src="https://i.pravatar.cc/48?img=56" alt="Carmen" class="testimonial-avatar" />
+              <div>
+                <strong>Carmen R.</strong>
+                <span>Ciudad de México, 51 años</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pricing -->
+      <div class="pricing-section" id="pricing">
+        <div class="pricing-badge">🔥 Oferta de lanzamiento — Solo hoy</div>
+        <h3 class="pricing-title">Accede a tu plan completo</h3>
+
+        <div class="pricing-cards">
+          <div class="pricing-card">
+            <div class="plan-name">Plan Mensual</div>
+            <div class="plan-price">
+              <span class="price-old">€19,99</span>
+              <span class="price-new">€9,99</span>
+              <span class="price-period">/mes</span>
+            </div>
+            <ul class="plan-perks">
+              <li>✓ Plan de ayuno personalizado</li>
+              <li>✓ App móvil completa</li>
+              <li>✓ Seguimiento de progreso</li>
+              <li>✓ Comunidad privada</li>
+            </ul>
+            <button class="btn-secondary" onclick="trackCTA('monthly')">Comenzar ahora</button>
+          </div>
+
+          <div class="pricing-card featured">
+            <div class="plan-badge-top">⭐ MÁS POPULAR</div>
+            <div class="plan-name">Plan Trimestral</div>
+            <div class="plan-price">
+              <span class="price-old">€59,99</span>
+              <span class="price-new">€19,99</span>
+              <span class="price-period">/3 meses</span>
+            </div>
+            <div class="price-savings">Ahorra un 67%</div>
+            <ul class="plan-perks">
+              <li>✓ Todo lo del plan mensual</li>
+              <li>✓ Coaching IA personalizado</li>
+              <li>✓ Recetas exclusivas</li>
+              <li>✓ Soporte prioritario</li>
+              <li>✓ Acceso sin límites</li>
+            </ul>
+            <button class="btn-primary" onclick="trackCTA('quarterly')">Quiero este plan →</button>
+          </div>
+        </div>
+
+        <!-- Guarantee -->
+        <div class="guarantee-box">
+          <div class="guarantee-icon">🛡️</div>
+          <div>
+            <strong>Garantía de satisfacción 30 días</strong>
+            <p>Si en los primeros 30 días no estás satisfecha, te devolvemos el dinero. Sin preguntas.</p>
+          </div>
+        </div>
+
+        <!-- Trust badges -->
+        <div class="trust-badges">
+          <div class="badge-item">🔒 Pago seguro</div>
+          <div class="badge-item">📱 iOS & Android</div>
+          <div class="badge-item">❌ Sin contratos</div>
+          <div class="badge-item">🌍 En español</div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="faq-section">
+        <h3 class="faq-title">Preguntas frecuentes</h3>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              ¿El ayuno intermitente es seguro para mujeres?
+              <span class="faq-arrow">▼</span>
+            </button>
+            <div class="faq-answer">
+              El ayuno intermitente es generalmente seguro para mujeres adultas sanas. Nuestro plan está diseñado con los protocolos más suaves y adaptados al ciclo hormonal femenino. Siempre recomendamos consultar con un médico si tienes condiciones de salud específicas.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              ¿Voy a pasar hambre?
+              <span class="faq-arrow">▼</span>
+            </button>
+            <div class="faq-answer">
+              El plan 16:8 tiene una ventana de alimentación de 8 horas en la que puedes comer de forma normal y nutritiva. La mayoría de usuarias reportan que la sensación de hambre disminuye considerablemente después de los primeros días de adaptación.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              ¿Cuánto tiempo hasta ver cambios?
+              <span class="faq-arrow">▼</span>
+            </button>
+            <div class="faq-answer">
+              Los resultados varían según cada persona. Muchas usuarias reportan sentirse con más energía y bienestar durante las primeras 2 semanas. Los cambios físicos visibles suelen observarse a partir de las 4 semanas con constancia.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              ¿Puedo cancelar cuando quiera?
+              <span class="faq-arrow">▼</span>
+            </button>
+            <div class="faq-answer">
+              Sí, puedes cancelar tu suscripción en cualquier momento desde la app o contactando con nuestro soporte. Sin permanencia ni penalizaciones.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Final CTA -->
+      <div class="final-cta">
+        <h3>¿Lista para empezar tu transformación?</h3>
+        <p>Únete a +50,000 mujeres que ya cuidan su bienestar con TaichiSlim</p>
+        <button class="btn-primary btn-large" onclick="scrollToPricing()">Obtener mi plan ahora →</button>
+        <p class="final-disclaimer">Garantía de devolución de 30 días · Cancela cuando quieras</p>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-logo">
+      <span class="logo-icon">🍃</span>
+      <span class="logo-text">TaichiSlim</span>
+    </div>
+    <p class="footer-copy">© 2024 TaichiSlim. Todos los derechos reservados.</p>
+    <nav class="footer-links">
+      <a href="privacidad.html">Política de Privacidad</a>
+      <a href="terminos.html">Términos y Condiciones</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="cookies.html">Cookies</a>
+    </nav>
+    <p class="footer-medical">
+      <strong>Aviso:</strong> TaichiSlim no es un producto médico. Esta aplicación proporciona
+      información general sobre hábitos de bienestar. Consulta con un profesional de la salud
+      antes de iniciar cualquier programa si tienes condiciones médicas preexistentes.
+      Los resultados individuales varían.
+    </p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
