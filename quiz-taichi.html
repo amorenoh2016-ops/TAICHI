@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Quiz de Tai Chi — ¿Cuánto sabes? | TaichiSlim</title>
+  <meta name="description" content="Pon a prueba tus conocimientos sobre el Tai Chi con este quiz de 5 preguntas y descubre tu nivel." />
+  <link rel="canonical" href="https://myhealt.com/quiz-taichi.html" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<div id="root">
+
+  <!-- ─── HEADER ─────────────────────────────────────── -->
+  <header class="nav">
+    <a class="brand" href="index.html">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="13" fill="rgba(255,255,255,0.15)"/><text x="13" y="18" text-anchor="middle" font-size="14">🍃</text></svg>
+      <span>TaichiSlim</span>
+    </a>
+    <div class="nav-badge">🧘 Quiz de Tai Chi</div>
+  </header>
+
+  <!-- ─── INTRO ──────────────────────────────────────── -->
+  <div class="screen active" id="q-intro">
+    <div class="intro-wrap">
+      <div class="pill-tag">✨ 5 preguntas · 2 minutos</div>
+      <h1 class="hero-h1">¿Cuánto sabes<br/><span class="grad-text">sobre Tai Chi?</span></h1>
+      <p class="hero-p">Responde 5 preguntas rápidas y descubre tu nivel de conocimiento sobre esta milenaria práctica.</p>
+      <button class="cta-main" onclick="startQuiz()">Empezar el quiz →</button>
+      <p class="hero-note">Sin registro · Resultado inmediato</p>
+    </div>
+  </div>
+
+  <!-- ─── PREGUNTAS ──────────────────────────────────── -->
+  <div class="screen" id="q-quiz">
+    <div class="quiz-wrap">
+      <header class="quiz-nav">
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:20%"></div></div>
+        <span class="step-num" id="step-num">1/5</span>
+      </header>
+      <div class="quiz-body" id="quiz-body">
+        <!-- Rellenado por JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── RESULTADO ──────────────────────────────────── -->
+  <div class="screen" id="q-result">
+    <div class="result-hero">
+      <div class="result-check" id="result-emoji">🏆</div>
+      <h2 id="result-title">¡Resultado!</h2>
+      <p id="result-desc">Cargando...</p>
+    </div>
+
+    <div class="result-body">
+      <div class="score-card">
+        <span class="score-num" id="score-num">0/5</span>
+        <span class="score-lbl">respuestas correctas</span>
+      </div>
+
+      <div class="review-list" id="review-list"></div>
+
+      <!-- CTA FINAL -->
+      <div class="final-cta-wrap">
+        <h3>¿Listo para llevar el Tai Chi a tu rutina?</h3>
+        <p>Consigue tu plan de bienestar personalizado y empieza a practicar hoy mismo</p>
+        <button class="cta-main cta-xl" onclick="goToOffer()">Quiero mi plan personalizado →</button>
+        <p class="final-note">Gratis para empezar · Sin compromiso</p>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-logo">🍃 <span>TaichiSlim</span></div>
+      <nav class="footer-nav">
+        <a href="index.html">Inicio</a>
+        <a href="privacidad.html">Privacidad</a>
+        <a href="terminos.html">Términos</a>
+      </nav>
+    </footer>
+  </div>
+
+</div><!-- /root -->
+
+<style>
+/* ===================================================== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',system-ui,-apple-system,sans-serif;
+  background:#0D0520;
+  color:#1F2937;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:#7C3AED;text-decoration:none}
+
+#root{min-height:100vh}
+.screen{display:none}
+.screen.active{display:block}
+
+/* NAV */
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px;
+  background:linear-gradient(155deg,#1A0533 0%,#2D0A5C 100%);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.brand{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:800;letter-spacing:-0.3px;color:#fff}
+.nav-badge{font-size:12px;color:rgba(255,255,255,0.6)}
+
+/* INTRO */
+.intro-wrap{
+  background:linear-gradient(155deg,#1A0533 0%,#2D0A5C 35%,#1E0A3C 65%,#0D1B4A 100%);
+  min-height:calc(100vh - 60px);
+  color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:40px 24px;text-align:center;
+}
+.pill-tag{
+  display:inline-block;
+  background:rgba(167,139,250,0.2);
+  border:1px solid rgba(167,139,250,0.4);
+  color:#DDD6FE;
+  font-size:13px;font-weight:600;
+  padding:6px 16px;border-radius:100px;
+  margin-bottom:20px;
+}
+.hero-h1{
+  font-size:clamp(30px,8vw,48px);
+  font-weight:800;line-height:1.12;letter-spacing:-0.5px;
+  margin-bottom:16px;
+}
+.grad-text{
+  background:linear-gradient(135deg,#A78BFA,#F472B6);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-p{font-size:16px;color:rgba(255,255,255,0.7);margin-bottom:28px;line-height:1.6;max-width:420px}
+.hero-note{font-size:13px;color:rgba(255,255,255,0.5);margin-top:14px}
+
+.cta-main{
+  display:inline-block;width:100%;max-width:340px;padding:17px 28px;
+  background:linear-gradient(135deg,#7C3AED,#EC4899);
+  color:#fff;border:none;border-radius:100px;
+  font-family:inherit;font-size:16px;font-weight:700;
+  cursor:pointer;box-shadow:0 4px 20px rgba(124,58,237,0.35);
+  transition:transform .15s,box-shadow .15s;letter-spacing:-0.2px;
+}
+.cta-main:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(124,58,237,0.45)}
+.cta-main:active{transform:translateY(0)}
+.cta-xl{font-size:18px;padding:20px 32px;max-width:420px}
+
+/* QUIZ */
+.quiz-wrap{background:#fff;min-height:calc(100vh - 60px);display:flex;flex-direction:column}
+.quiz-nav{
+  display:flex;align-items:center;gap:12px;padding:14px 20px;
+  border-bottom:1px solid #F3F4F6;position:sticky;top:0;background:#fff;z-index:10;
+}
+.progress-bar{flex:1;height:6px;background:#F3F4F6;border-radius:100px;overflow:hidden}
+.progress-fill{
+  height:100%;background:linear-gradient(90deg,#7C3AED,#EC4899);
+  border-radius:100px;transition:width .5s ease;
+}
+.step-num{font-size:12px;color:#9CA3AF;white-space:nowrap}
+
+.quiz-body{padding:32px 20px 48px;flex:1;max-width:560px;margin:0 auto;width:100%}
+.quiz-body h2{font-size:clamp(20px,5vw,26px);font-weight:800;margin-bottom:24px;color:#111827;line-height:1.3}
+
+.opts-col{display:flex;flex-direction:column;gap:10px}
+.opt{
+  display:flex;align-items:center;gap:14px;background:#fff;
+  border:2px solid #E5E7EB;border-radius:14px;padding:16px 18px;
+  cursor:pointer;font-family:inherit;font-size:15px;font-weight:500;
+  text-align:left;transition:all .18s;box-shadow:0 1px 3px rgba(0,0,0,0.06);
+}
+.opt:hover:not(:disabled){
+  border-color:#7C3AED;background:#FAF5FF;
+  transform:translateY(-1px);box-shadow:0 4px 12px rgba(124,58,237,0.12);
+}
+.opt:disabled{cursor:default}
+.opt-lbl{flex:1;color:#1F2937}
+.opt-mark{font-size:18px;flex-shrink:0;width:22px;text-align:center}
+.opt.correct{border-color:#10B981;background:#ECFDF5}
+.opt.correct .opt-lbl{color:#065F46;font-weight:700}
+.opt.wrong{border-color:#EF4444;background:#FEF2F2}
+.opt.wrong .opt-lbl{color:#991B1B;font-weight:700}
+
+.feedback-note{
+  margin-top:20px;padding:14px 16px;border-radius:12px;
+  font-size:14px;line-height:1.5;background:#F9FAFB;color:#4B5563;
+  border-left:3px solid #7C3AED;display:none;
+}
+.feedback-note.show{display:block}
+
+.next-btn{
+  width:100%;padding:16px;margin-top:24px;
+  background:linear-gradient(135deg,#7C3AED,#EC4899);
+  color:#fff;border:none;border-radius:100px;
+  font-family:inherit;font-size:16px;font-weight:700;
+  cursor:pointer;box-shadow:0 4px 20px rgba(124,58,237,0.3);
+  display:none;
+}
+.next-btn.show{display:block}
+
+/* RESULT */
+.result-hero{
+  background:linear-gradient(155deg,#1A0533,#2D0A5C);
+  color:#fff;text-align:center;padding:48px 24px 56px;
+}
+.result-check{font-size:44px;margin-bottom:12px}
+.result-hero h2{font-size:28px;font-weight:800;margin-bottom:12px}
+.result-hero p{font-size:15px;color:rgba(255,255,255,0.75);line-height:1.6;max-width:420px;margin:0 auto}
+
+.result-body{padding:28px 16px 0;max-width:560px;margin:0 auto}
+
+.score-card{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  background:linear-gradient(135deg,#FAF5FF,#FDF2F8);
+  border:1px solid #EDE9FE;border-radius:20px;padding:24px;margin:-40px 0 28px;
+  position:relative;z-index:2;
+}
+.score-num{font-size:40px;font-weight:800;color:#7C3AED}
+.score-lbl{font-size:13px;color:#6B7280;font-weight:600}
+
+.review-list{display:flex;flex-direction:column;gap:10px;margin-bottom:36px}
+.review-item{
+  display:flex;gap:12px;align-items:flex-start;
+  background:#F9FAFB;border-radius:14px;padding:14px 16px;
+}
+.review-ico{font-size:18px;flex-shrink:0}
+.review-item p{font-size:13px;color:#4B5563;line-height:1.5}
+.review-item strong{display:block;font-size:14px;color:#1F2937;margin-bottom:2px}
+
+.final-cta-wrap{text-align:center;padding:12px 0 48px}
+.final-cta-wrap h3{font-size:22px;font-weight:800;color:#1F2937;margin-bottom:8px}
+.final-cta-wrap p{font-size:15px;color:#6B7280;margin-bottom:24px}
+.final-note{font-size:12px;color:#9CA3AF;margin-top:12px}
+
+.site-footer{background:#111827;color:#9CA3AF;padding:40px 20px;text-align:center}
+.footer-logo{font-size:18px;font-weight:800;color:#fff;margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:8px}
+.footer-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.footer-nav a{font-size:13px;color:#6B7280;transition:color .2s}
+.footer-nav a:hover{color:#fff}
+</style>
+
+<script>
+/* =====================================================
+   QUIZ DE TAI CHI — 5 preguntas
+   ===================================================== */
+const questions = [
+  {
+    q: '¿En qué país se originó el Tai Chi?',
+    options: ['China', 'Japón', 'India', 'Tailandia'],
+    correct: 0,
+    explain: 'El Tai Chi (Taijiquan) nació en China hace varios siglos, ligado a las artes marciales internas.'
+  },
+  {
+    q: '¿Qué caracteriza principalmente el movimiento en el Tai Chi?',
+    options: ['Golpes rápidos y explosivos', 'Movimientos lentos, fluidos y controlados', 'Saltos y giros acrobáticos', 'Posturas estáticas sin movimiento'],
+    correct: 1,
+    explain: 'El Tai Chi se practica con movimientos lentos, continuos y conectados a la respiración.'
+  },
+  {
+    q: '¿Cuál de estos es un beneficio respaldado por estudios sobre el Tai Chi?',
+    options: ['Mejora del equilibrio y reducción de caídas', 'Aumento inmediato de masa muscular', 'Pérdida de peso garantizada en una semana', 'Sustituye el descanso nocturno'],
+    correct: 0,
+    explain: 'Numerosos estudios asocian la práctica regular de Tai Chi con mejor equilibrio, menos caídas y menor estrés.'
+  },
+  {
+    q: '¿Qué elemento es central en la práctica del Tai Chi junto al movimiento?',
+    options: ['La respiración consciente', 'La velocidad', 'La competición', 'El uso de pesas'],
+    correct: 0,
+    explain: 'La coordinación entre respiración y movimiento es uno de los pilares del Tai Chi.'
+  },
+  {
+    q: '¿Con qué frecuencia se recomienda practicar Tai Chi para notar beneficios?',
+    options: ['Solo una vez al año', 'De forma regular, varias veces por semana', 'Únicamente cuando hay dolor', 'No es necesario practicar seguido'],
+    correct: 1,
+    explain: 'Como cualquier práctica de bienestar, la constancia (varias sesiones cortas por semana) es clave para notar resultados.'
+  }
+];
+
+let current = 0;
+let score = 0;
+let selectedIdx = null;
+const userAnswers = [];
+
+function startQuiz(){
+  show('q-quiz');
+  renderQuestion();
+}
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+function renderQuestion(){
+  const item = questions[current];
+  selectedIdx = null;
+
+  document.getElementById('progress-fill').style.width = ((current+1)/questions.length*100) + '%';
+  document.getElementById('step-num').textContent = (current+1) + '/' + questions.length;
+
+  const body = document.getElementById('quiz-body');
+  body.innerHTML = `
+    <h2>${item.q}</h2>
+    <div class="opts-col" id="opts-col">
+      ${item.options.map((opt,i) => `
+        <button class="opt" data-idx="${i}" onclick="selectAnswer(${i})">
+          <span class="opt-lbl">${opt}</span>
+          <span class="opt-mark"></span>
+        </button>
+      `).join('')}
+    </div>
+    <div class="feedback-note" id="feedback-note"></div>
+    <button class="next-btn" id="next-btn" onclick="nextQuestion()">
+      ${current === questions.length - 1 ? 'Ver mi resultado →' : 'Siguiente →'}
+    </button>
+  `;
+}
+
+function selectAnswer(idx){
+  if(selectedIdx !== null) return; // ya respondida
+  selectedIdx = idx;
+  const item = questions[current];
+  const isCorrect = idx === item.correct;
+  if(isCorrect) score++;
+
+  userAnswers.push({ correct: isCorrect, item });
+
+  document.querySelectorAll('#opts-col .opt').forEach(btn => {
+    const i = parseInt(btn.dataset.idx);
+    btn.disabled = true;
+    if(i === item.correct){
+      btn.classList.add('correct');
+      btn.querySelector('.opt-mark').textContent = '✓';
+    } else if(i === idx){
+      btn.classList.add('wrong');
+      btn.querySelector('.opt-mark').textContent = '✕';
+    }
+  });
+
+  const fb = document.getElementById('feedback-note');
+  fb.textContent = item.explain;
+  fb.classList.add('show');
+
+  document.getElementById('next-btn').classList.add('show');
+}
+
+function nextQuestion(){
+  current++;
+  if(current < questions.length){
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult(){
+  show('q-result');
+  document.getElementById('score-num').textContent = score + '/' + questions.length;
+
+  let emoji, title, desc;
+  if(score === questions.length){
+    emoji = '🏆'; title = '¡Nivel Maestro!';
+    desc = 'Dominas los fundamentos del Tai Chi. Ahora es momento de llevar ese conocimiento a la práctica diaria.';
+  } else if(score >= 3){
+    emoji = '🌿'; title = '¡Buen nivel!';
+    desc = 'Conoces bastante bien el Tai Chi. Con un plan guiado puedes profundizar y sentir todos sus beneficios.';
+  } else {
+    emoji = '🌱'; title = '¡Vas por buen camino!';
+    desc = 'Estás dando tus primeros pasos en el mundo del Tai Chi. Un plan personalizado te ayudará a empezar con el pie derecho.';
+  }
+  document.getElementById('result-emoji').textContent = emoji;
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-desc').textContent = desc;
+
+  const list = document.getElementById('review-list');
+  list.innerHTML = userAnswers.map(a => `
+    <div class="review-item">
+      <span class="review-ico">${a.correct ? '✅' : '❌'}</span>
+      <p><strong>${a.item.q}</strong>${a.item.explain}</p>
+    </div>
+  `).join('');
+}
+
+function goToOffer(){
+  window.location.href = 'index.html';
+}
+</script>
+</body>
+</html>
