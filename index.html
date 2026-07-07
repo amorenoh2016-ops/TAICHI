@@ -66,7 +66,7 @@
           <p><strong>50,000+</strong> mujeres ya tienen su plan</p>
         </div>
 
-        <button class="cta-main" onclick="show('s1')">Empezar mi plan gratuito →</button>
+        <button class="cta-main" onclick="startQuiz()">Empezar mi plan gratuito →</button>
         <p class="hero-note">Sin tarjeta de crédito · Solo 2 minutos</p>
 
         <div class="hero-chips">
@@ -1188,20 +1188,55 @@ img{display:block;max-width:100%}
 const answers = {};
 let weightUnit = 'kg';
 
-// Capture UTMs
-(function(){
+/* =====================================================
+   TRACKING DE CAMPAÑA (esquema réplica fitme)
+   URL de anuncio para Facebook Ads Manager:
+   https://myhealt.com/?cohort=taichi_fl_114&utm_source={{site_source_name}}&utm_medium=cpm&ad_id={{ad.id}}&adset_id={{adset.id}}&campaign_id={{campaign.id}}&ad_name={{ad.name}}&adset_name={{adset.name}}&campaign_name={{campaign.name}}&utm_extra=the_last_utm
+   ===================================================== */
+const TRACK_KEYS = [
+  'cohort',
+  'utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_extra',
+  'ad_id','adset_id','campaign_id',
+  'ad_name','adset_name','campaign_name',
+  'placement','gender','fbclid'
+];
+const DEFAULT_COHORT = 'taichi_fl_114';
+
+const tracking = (function(){
+  let stored = {};
+  try { stored = JSON.parse(sessionStorage.getItem('ts_tracking') || '{}'); } catch(e){}
   const p = new URLSearchParams(window.location.search);
-  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term',
-   'campaign_id','adset_id','ad_id','placement','gender'].forEach(k => {
+  TRACK_KEYS.forEach(k => {
     const v = p.get(k);
-    if(v && !v.startsWith('{{')) answers[k] = v;
+    // Ignora macros de Meta sin reemplazar, p. ej. {{ad.id}}
+    if(v && !v.includes('{{') && !v.includes('}}')) stored[k] = v;
   });
+  if(!stored.cohort) stored.cohort = DEFAULT_COHORT;
+  try { sessionStorage.setItem('ts_tracking', JSON.stringify(stored)); } catch(e){}
+  Object.assign(answers, stored);
+  return stored;
 })();
+
+// Query string con todos los parámetros capturados, para propagarlos
+function trackingQuery(){
+  const q = new URLSearchParams();
+  TRACK_KEYS.forEach(k => { if(tracking[k]) q.set(k, tracking[k]); });
+  return q.toString();
+}
 
 function show(id){
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   const el = document.getElementById(id);
   if(el){ el.classList.add('active'); window.scrollTo({top:0,behavior:'instant'}); }
+}
+
+let quizStarted = false;
+function startQuiz(){
+  if(!quizStarted){
+    quizStarted = true;
+    if(typeof fbq === 'function') fbq('trackCustom','QuizStart',{cohort: tracking.cohort || ''});
+  }
+  show('s1');
 }
 
 function pick(el, key, val, next){
@@ -1258,6 +1293,7 @@ function goToLoading(){
     inp.focus(); return;
   }
   answers.email = email;
+  if(typeof fbq === 'function') fbq('track','Lead',{cohort: tracking.cohort || ''});
   show('s-load');
   runLoader();
 }
@@ -1309,8 +1345,17 @@ function scrollToPricing(){
 
 /* CHECKOUT */
 function goToCheckout(plan){
-  if(typeof fbq === 'function') fbq('track','InitiateCheckout',{content_name:plan});
-  window.location.href = 'checkout.html?plan=' + plan + '&email=' + encodeURIComponent(answers.email||'');
+  if(typeof fbq === 'function') fbq('track','InitiateCheckout',{
+    content_name: plan,
+    cohort: tracking.cohort || '',
+    campaign_id: tracking.campaign_id || '',
+    adset_id: tracking.adset_id || '',
+    ad_id: tracking.ad_id || ''
+  });
+  const params = new URLSearchParams(trackingQuery());
+  params.set('plan', plan);
+  if(answers.email) params.set('email', answers.email);
+  window.location.href = 'checkout.html?' + params.toString();
 }
 </script>
 </body>
